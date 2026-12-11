@@ -496,3 +496,47 @@ Phase 5c 分两波完成。第一波拆分 `vim-expert`、`gdb-expert`、`trace3
 - 领域 verdict 分别为 `SOURCE_ANALYSIS_*`、`DIAGNOSIS_*` / `INSUFFICIENT_EVIDENCE`、`TRAINING_PLAN_PROVIDED` / `GUIDANCE_PROVIDED` / `INSUFFICIENT_EVIDENCE`。
 
 结论：Phase 5c 两波共 8 个大 skill 完成 `SKILL.md` + `references/` 改造；连同 Phase 5a/5b，累计 13 个大 skill 完成拆分。后续可进入 Phase 6（统一 CHANGELOG 与发布包）。
+
+---
+
+## 14. Phase 6 状态更新（2026-12-11）
+
+目标：把 Phase 1～5 的改动固化为 git 持久化变更记录，取代 `/tmp` 临时 zip 产物。
+
+### 已完成
+
+- 新增 `.gitignore`：忽略 `dist/`、`*.zip`、`__pycache__/`、`*.pyc`、`.DS_Store`。
+- 新增 `CHANGELOG.md`：按 Phase 倒序记录 Phase 1～6 全部变更。
+- 修复 `quantum-yocto-project-expert`：移除硬编码绝对路径 `/home/lion/workdir/sourcecode/quantum_yocto`，改为环境无关的“工程根目录由当前环境决定”。
+- 全量 `package_skill.py` 验证：38/38 PASS。
+- 提交 `21ac611`，推送至 `git@github.com:kimihuang/myskills.git` 的 `main` 分支。
+
+结论：skills 已真正持久化到 GitHub；新服务器可通过 `git clone <url> ~/.codebuddy/skills` 复用。
+
+---
+
+## 15. Phase 7 状态更新（2026-12-11）
+
+目标：验证跨服务器持久化的真实可用性，并固化引用完整性检查。
+
+### 已完成
+
+- **克隆实测**：从 GitHub clone 到 `/tmp/skills-clone-test`，模拟新服务器环境。
+  - 38 个 skill 目录、38 个 `SKILL.md`、98 个 references 文件全部到位；
+  - `CHANGELOG.md` / `.gitignore` 存在；
+  - 提交版本 `21ac611` 与本地一致。
+- **克隆副本全量验证**：`package_skill.py` 38/38 PASS，0 失败。
+- **关键内容抽检**：`skill-router` 入口、Output Contract、android references、quantum 硬编码路径清除，全部通过。
+- **引用完整性脚本**：新增 `scripts/check_references.py`，支持跨 skill 引用（`verification-gate-expert/references/...`）与本地 `references/` / `assets/` 检查，断链时退出码为 1。
+  - 本地仓库：150 处引用，0 断链；
+  - 克隆副本：150 处引用，0 断链；
+  - 负向自检（故意删除一个 reference）：检出 3 处断链并返回 1，脚本有效。
+- **误报澄清**：初版 grep 将 `verification-gate-expert/references/output-contract.md` 误判为 17 处断链；修正跨 skill 路径后确认 `real_broken=0`。
+
+### 剩余缺口（供后续 Phase 决策）
+
+- Output Contract 覆盖 19/38，Verification Gate Handoff 覆盖 17/38。
+- `verified_on` 覆盖 14/38。
+- golden cases（路由 8 条 + 工程契约 4 条）仍为 markdown 记录，未自动化为可执行回归脚本。
+
+结论：Phase 7 全部完成，跨服务器持久化可用性已通过实际 clone 验证。后续可进入 Phase 8（输出契约与元数据补齐）或 Phase 9（golden cases 自动化）。
