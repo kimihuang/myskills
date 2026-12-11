@@ -6,6 +6,32 @@
 
 ---
 
+## [Phase 9] - 2026-12-11
+
+### Added
+
+- `scripts/check_routing.py`：用触发矩阵关键词回归 8 条路由 golden cases。
+- `scripts/check_contracts.py`：校验 38 个 skill 的输出契约字段与 verdict 合法性（含 `verification-gate-expert` / `skill-router` 两类例外）。
+- `scripts/check_verdict_mapping.py`：校验领域 verdict 声明与统一三态映射链。
+- `scripts/run_golden_cases.py`：统一回归入口，汇总四项检查并输出 YAML 摘要。
+
+### Changed
+
+- `skill-router/references/trigger-matrix.md`：为最终门禁行补充中文触发词（`任务做完`、`判断是否`、`验证通过`、`验证结果`），使纯中文请求可被脚本匹配。
+
+### 验证
+
+- 统一入口：routing 8/8、contracts 38/38、verdict_mapping 36/36、references 169 引用 0 断链，总 verdict `PASS`。
+- 负向自检（临时副本）：篡改路由 expected → FAIL；删契约字段 → FAIL；删 reference → FAIL；篡改 verdict → FAIL；统一入口正确传递 FAIL。
+- 真实仓库回归保持 `PASS`。
+
+### 说明
+
+- 本阶段为 Roadmap 收尾（Phase 1～9 完成）。
+- 按用户要求，Phase 9 变更**未提交、未推送**，保留在工作区供审阅。
+
+---
+
 ## [Phase 8] - 2026-12-11
 
 ### Added

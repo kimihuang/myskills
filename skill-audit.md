@@ -578,3 +578,48 @@ Phase 5c 分两波完成。第一波拆分 `vim-expert`、`gdb-expert`、`trace3
 - golden cases（路由 8 条 + 工程契约 4 条）仍为 markdown 记录，未自动化为可执行回归脚本。
 
 结论：Phase 8 全部完成，输出契约与版本元数据已达 100% 覆盖。后续可进入 Phase 9（golden cases 自动化）。
+
+---
+
+## 17. Phase 9 状态更新（2026-12-11）
+
+目标：把 golden cases 从 markdown 记录转化为可执行、可重复的回归脚本。
+
+### 已完成
+
+- 新增 4 个脚本（位于 `scripts/`）：
+  - `check_routing.py`：解析触发矩阵 + router golden cases，用关键词匹配回归 8 条路由用例。
+  - `check_contracts.py`：校验 38 个 skill 的输出契约字段与 verdict 合法性，处理两类例外 schema。
+  - `check_verdict_mapping.py`：校验领域 verdict 声明与统一三态映射链。
+  - `run_golden_cases.py`：统一入口，依次运行四项检查并汇总 verdict。
+- 修复触发矩阵：为最终门禁行补充中文触发词，使 Case 8 纯中文请求可被脚本匹配。
+- 修正 `check_contracts.py` 的 verdict 解析：同时支持列表式（`- \`X\`：...`）与散文式（`Use \`X\` ...`）声明。
+
+### 验证结果
+
+| 检查 | 结果 |
+|---|---|
+| routing | 8/8 PASS |
+| contracts | 38/38 PASS |
+| verdict_mapping | 36/36 PASS |
+| references | 169 引用 0 断链 |
+| 统一入口 verdict | PASS |
+
+负向自检（临时副本 `/tmp/phase9-negative`，已删除）：
+
+- 篡改路由 expected → routing FAIL，退出 1。
+- 删除契约字段 → contracts FAIL，退出 1。
+- 删除 reference 文件 → references FAIL，退出 1。
+- 篡改默认 verdict → verdict_mapping FAIL，退出 1。
+- 统一入口在篡改副本上总 verdict FAIL，退出 1；真实仓库保持 PASS。
+
+### 边界说明
+
+- 脚本验证结构、路由规则与嵌套引用的一致性，不替代 LLM 语义判断（不重新执行 skill 得出 verdict）。
+- 路由回归基于关键词匹配的触发矩阵近似实现；矩阵调整需同步 golden cases。
+
+### 提交状态
+
+按用户明确要求，Phase 9 变更未提交、未推送到 GitHub，保留在工作区供审阅。
+
+结论：Phase 9 完成，Roadmap（Phase 1～9）全部收尾。golden cases 已自动化为可重复回归门禁。

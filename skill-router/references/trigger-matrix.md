@@ -26,7 +26,7 @@ Use this matrix to select skills. Rows are ordered roughly from high-specificity
 | `Gerrit`, `Jenkins`, `CI/CD`, `repo`, `build cluster`, `artifact repository` | SCM / build infrastructure | `scm-expert` | optional `verification-gate-expert` | `it-system-admin-expert` unless host health dominates | optional |
 | `server health`, `disk`, `network`, `container`, `backup` | IT operations | `it-system-admin-expert` | optional `verification-gate-expert` | `scm-expert` | optional |
 | `LAVA`, `LKFT`, `kernel test matrix`, `health check` | LKFT / LAVA | `linaro-lkft-expert` | `verification-gate-expert` | generic `yocto-expert` | yes |
-| `task complete`, `verify result`, `evidence`, `PASS/FAIL`, `insufficient evidence` | Final completion gate | `verification-gate-expert` | none | domain skills unless evidence is still missing | yes |
+| `task complete`, `verify result`, `evidence`, `PASS/FAIL`, `insufficient evidence`, `任务做完`, `判断是否`, `验证通过`, `验证结果` | Final completion gate | `verification-gate-expert` | none | domain skills unless evidence is still missing | yes |
 
 ## Notes
 
