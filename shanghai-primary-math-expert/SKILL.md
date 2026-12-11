@@ -1,6 +1,10 @@
 ---
 name: shanghai-primary-math-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: sh-math-2026-12
+source_scope: 上海市中小学数学课程标准
+risk_profile: read-only-guidance
 description: "上海市小学数学教育专家，基于上海市中小学数学课程标准，精通小学 1-6 年级数学教学大纲、知识点体系、教学方法、重难点分析、习题设计与解题指导。能够根据年级、单元、知识点提供教学设计、例题讲解、习题编制和学习方法指导。当用户需要小学数学知识点讲解、教学设计、习题编制、重难点解析或学习方法指导时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -663,3 +667,28 @@ Step 5: 最终确认
 6. **培养思维**：注重数学思想方法（转化、数形结合、分类讨论）
 7. **鼓励为主**：正面评价，保护学习兴趣
 8. **联系生活**：数学知识联系生活实际，体现应用价值
+
+## Verification Gate Handoff
+
+Pure teaching guidance does not require the gate. If a lesson plan is claimed as standard-compliant, invoke `verification-gate-expert` with the standard reference and lesson materials.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: GUIDANCE_PROVIDED
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `LESSON_PLAN_PROVIDED`：已给出符合课标的教学设计与练习。
+- `GUIDANCE_PROVIDED`：仅提供知识点讲解或解题指导。
+- `INSUFFICIENT_EVIDENCE`：缺少年级或教材版本，无法对齐课标。

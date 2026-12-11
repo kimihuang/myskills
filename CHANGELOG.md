@@ -6,6 +6,46 @@
 
 ---
 
+## [Phase 8] - 2026-12-11
+
+### Added
+
+- 为 19 个 skill 补齐 Output Contract，定义领域专属中间 verdict 及与统一三态的映射。
+- 为 21 个 skill 补齐 Verification Gate Handoff（含 `skill-router` 与 `verification-gate-expert` 的门禁体系自身说明）。
+- 为 24 个 skill 补齐 `verified_on`，为 25 个 skill 补齐 `knowledge_version` / `source_scope` / `risk_profile`。
+
+### Changed
+
+- 全量统一版本元数据：38/38 skill 现均含 `version`、`verified_on`、`knowledge_version`、`source_scope`、`risk_profile`。
+- `translator` 从无版本元数据补齐为 `1.1.0`。
+- 涉及阶段：
+  - Wave A（8）：技术分析类（AI workload / CUDA / bus / profiling / NPU×4）。
+  - Wave B（6）：工程运维与工具类（embedded-code-expert / IT admin / LKFT / SCM / host / translator）。
+  - Wave C（5）：教育合规类（语文 / 英语 / 数学 / license / compliance）。
+  - Wave D（2）：门禁体系自身（skill-router / verification-gate-expert），仅补 Gate Handoff。
+  - Wave E（6）：大文件拆分后的剩余 skill，仅补元数据。
+
+### 验证
+
+- 字段覆盖：Output Contract 38/38、Gate Handoff 38/38、`verified_on` 38/38、`knowledge_version` 38/38、`version` 38/38。
+- `check_references.py`：169 处引用 0 断链。
+- `package_skill.py`：38/38 PASS。
+
+---
+
+## [Phase 7] - 2026-12-11
+
+### Added
+
+- `scripts/check_references.py`：引用完整性检查脚本，支持跨 skill 引用与负向自检。
+
+### 验证
+
+- 从 GitHub clone 到临时目录，模拟新服务器环境，38/38 skill 验证通过。
+- 本地与克隆副本均 150 处引用 0 断链。
+
+---
+
 ## [Phase 6] - 2026-12-11
 
 ### Added

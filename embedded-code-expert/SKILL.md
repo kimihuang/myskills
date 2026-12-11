@@ -1,6 +1,10 @@
 ---
 name: embedded-code-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: embedded-source-2026-12
+source_scope: Linux 内核, Baremetal, ARM 汇编, RTOS 源码
+risk_profile: read-only-analysis
 description: "嵌入式代码分析专家，擅长分析 Linux 内核、Baremetal、ARM 汇编与 C 代码、RTOS（Zephyr/FreeRTOS/RT-Thread）、Buildroot/Yocto 构建系统、设备树、驱动开发、启动固件等嵌入式代码。当用户需要分析、解读、注释、讲解嵌入式代码，或理解嵌入式系统架构与实现时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -418,3 +422,28 @@ struct uart_status {
 6. **实时性约束**：分析中断延迟、调度延迟等实时性能相关代码时需特别关注
 7. **资源约束**：嵌入式系统内存有限，分析时注意内存分配策略和栈使用
 8. **语言规范**：所有讲解和分析使用中文输出，源码英文注释翻译为中文，专业术语保持英文
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task includes a code change, build result, or runtime-behavior conclusion. Pass source evidence, toolchain version, build logs, and test evidence. Pure source explanation does not require the gate.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: SOURCE_ANALYSIS_INCOMPLETE
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `SOURCE_ANALYSIS_CONFIRMED`：结论由具体源码文件、函数与行号支撑。
+- `SOURCE_ANALYSIS_INCOMPLETE`：源码树、架构或配置上下文缺失。
+- `INSUFFICIENT_EVIDENCE`：需要编译日志或运行时数据但未提供。

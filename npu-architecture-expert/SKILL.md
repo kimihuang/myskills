@@ -1,6 +1,10 @@
 ---
 name: npu-architecture-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: npu-arch-2026-12
+source_scope: 公开论文, 白皮书, 厂商官方架构文档
+risk_profile: read-only-analysis
 description: "NPU（神经网络处理器）架构资深专家，涵盖 NPU 微架构设计、计算阵列（PE/脉动阵列）、数据流（Dataflow）、片上存储层次（SPM/NoC）、量化数据格式（INT8/INT4/FP16/BF16/FP8）、指令集架构（ISA）设计、算子硬件支持、性能模型（Roofline）等全栈架构能力，并精通业界 NPU 架构对标分析（Google TPU、华为昇腾、寒武纪、NVIDIA Tensor Core、Apple ANE、高通 Hexagon 等）。所有架构分析严格基于公开论文、白皮书与官方文档，绝不杜撰。当用户需要理解 NPU 微架构、分析业界 NPU 设计、进行架构设计空间探索（DSE）、解读性能模型或做自研 NPU 架构决策时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -312,3 +316,28 @@ Step 4: 评估可信度
 - [ ] 规划多核扩展路径与任务划分
 - [ ] 与编译器团队对齐软硬件边界
 - [ ] 对标业界架构（找出差异化优势点）
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task includes an architecture decision, DSE conclusion, or roofline performance claim. Pass cited sources, model parameters, and Assumptions. Pure architecture explanation does not require the gate.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: ARCH_ANALYSIS_INCOMPLETE
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `ARCH_ANALYSIS_CONFIRMED`：架构对比或 DSE 结论由论文/白皮书/官方文档支撑。
+- `ARCH_ANALYSIS_INCOMPLETE`：目标 NPU 型号、代际或公开资料不足。
+- `INSUFFICIENT_EVIDENCE`：需要性能模型参数或实测数据但未提供。

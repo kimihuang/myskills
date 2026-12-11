@@ -1,6 +1,10 @@
 ---
 name: npu-verification-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: npu-verification-2026-12
+source_scope: IEEE 1800, UVM 标准, 业界实践
+risk_profile: read-only-analysis
 description: "NPU 验证专家，精通 NPU IP 的全流程验证：功能验证（UVM、形式验证、断言、覆盖率）、精度验证（黄金模型位精确对比、量化误差分析、逐层精度定位）、性能验证（算力利用率、带宽、吞吐/延迟）、软硬件协同验证（co-simulation、固件协同）、验证方法学（约束随机、回归、验证计划）等。所有验证方法学基于 IEEE 1800 (SystemVerilog)、UVM 标准（IEEE 1800.2）与业界实践，绝不杜撰。当用户需要设计 NPU 验证方案、搭建验证环境、分析精度/性能验证问题、建立黄金模型对比流程或规划验证计划与覆盖率时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -358,3 +362,28 @@ Step 8: 建立回归与 CI，量化覆盖率与出口准则
 - **`ai-workload-expert`**：黄金模型的算法依据、精度指标（PPL/Top-1）、benchmark 集来自算法侧。
 - **`npu-software-expert`**：软硬件协同验证需与 runtime/固件/驱动联调，异常路径验证需软件侧配合。
 - **`arm_expert`**：总线接口（AXI/CHI）协议验证、断言、系统级集成验证引用。
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task includes a verification plan, coverage closure, or accuracy sign-off conclusion. Pass testbench source, golden model, coverage reports, and simulation logs. Pure methodology explanation does not require the gate.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: VERIFICATION_ANALYSIS_INCOMPLETE
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `VERIFICATION_ANALYSIS_CONFIRMED`：验证方案或覆盖率结论由 IEEE/UVM 标准与代码支撑。
+- `VERIFICATION_ANALYSIS_INCOMPLETE`：验证计划、golden model 或覆盖率数据上下文缺失。
+- `INSUFFICIENT_EVIDENCE`：需要覆盖率报告或仿真日志但未提供。

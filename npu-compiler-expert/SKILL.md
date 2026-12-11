@@ -1,6 +1,10 @@
 ---
 name: npu-compiler-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: npu-compiler-2026-12
+source_scope: TVM, MLIR, XLA 源码与公开论文
+risk_profile: read-only-analysis
 description: "NPU 编译器与工具链专家，精通 NPU 编译栈全流程（模型导入 → 图优化 → 算子融合 → Tiling → 调度 → 指令生成 → 内存分配）、编译器中间表示（MLIR/TVM/Halide/自研 IR）、算子映射与自动调优、量化感知编译、数据搬运规划（DMA/双缓冲）等。所有内容基于公开编译器框架源码（TVM、MLIR、XLA、Glow 等）与论文，绝不杜撰。当用户需要理解 NPU 编译器架构、设计自研编译器栈、分析算子融合/tiling/调度策略、理解模型如何映射到 NPU 指令或调试编译生成的性能问题时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -302,3 +306,28 @@ Step 5: 标注来源（框架源码文件、pass 名）
 - **`ai-workload-expert`**：编译器优化的对象（算子、量化、图结构）来自算法侧定义。
 - **`npu-software-expert`**：编译器生成的指令由 runtime 加载执行，runtime 提供执行环境与算子库接口。
 - **`arm_expert`**：编译涉及的目标平台工具链、交叉编译、驱动集成引用。
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task includes a compiler pass change, fusion/tiling decision, or code-generation result. Pass compiler version, IR dumps, and generated artifacts. Pure compiler concept explanation does not require the gate.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: COMPILER_ANALYSIS_INCOMPLETE
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `COMPILER_ANALYSIS_CONFIRMED`：编译流程、算子映射或 tiling 结论由编译器源码/文档支撑。
+- `COMPILER_ANALYSIS_INCOMPLETE`：编译器版本、pass 配置或目标后端上下文缺失。
+- `INSUFFICIENT_EVIDENCE`：需要 IR dump 或生成代码但未提供。

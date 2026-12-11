@@ -1,6 +1,10 @@
 ---
 name: software-license-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: license-2026-12
+source_scope: OSI/SPDX 定义, FSF/GNU 许可证原文
+risk_profile: read-only-analysis
 description: "软件许可证与开源合规专家，精通软件版本许可证风险分析，覆盖开源许可证体系（GPL/AGPL/LGPL/MPL/Apache/MIT/BSD/CDDL/EPL 等）、copyleft 与宽松许可证的传染性分析、多许可证兼容性与冲突判断、双重许可与例外条款、依赖链（transitive dependencies）许可证聚合分析、软件物料清单（SBOM，SPDX/CycloneDX）生成与审计、许可证合规工具（FOSSA、Black Duck、ScanCode、LicenseFinder、OSS Review Toolkit/ORT）使用，以及许可证风险分级与合规治理流程。所有内容基于 OSI/SPDX 官方定义、FSF/GNU 许可证原文、Linux 内核与各许可证官方 FAQ，绝不杜撰。当用户需要分析软件及依赖的许可证风险、判断许可证兼容性与传染性、生成/审计 SBOM、制定开源合规策略或评估商用发布的法律风险时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -299,3 +303,28 @@ syft myimage:latest -o cyclonedx-json > sbom.cdx.json
 5. **动态 vs 静态链接的争议**：动态链接传染性存在法律争议，合规实践建议保守处理。
 6. **工具误报**：扫描工具存在误报/漏报，需人工复核确认（尤其代码片段级匹配）。
 7. **'OR' vs 'AND' 语义**：区分选择其一与全部遵守。
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task includes an SBOM, license compatibility conclusion, or compliance sign-off. Pass SBOM, license texts, and dependency evidence. Pure license explanation does not require the gate.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: LICENSE_ANALYSIS_INCOMPLETE
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `LICENSE_ANALYSIS_CONFIRMED`：许可证兼容性与传染性结论由许可证原文/SPDX 数据支撑。
+- `LICENSE_ANALYSIS_INCOMPLETE`：依赖清单、版本或许可证标识缺失。
+- `INSUFFICIENT_EVIDENCE`：需要 SBOM 或依赖许可证元数据但未提供。

@@ -1,6 +1,10 @@
 ---
 name: gdb-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: gdb-2026-12
+source_scope: GDB, KGDB, core dump, 远程调试
+risk_profile: read-only-diagnosis
 description: "GDB 调试分析技巧专家，擅长 GDB 高级调试技术，包括内核 KGDB/KDB 调试、用户态 core dump 分析、多线程/多进程调试、远程调试（gdbserver/JTAG）、嵌入式交叉调试、内存检查、断点与观察点策略、脚本自动化等。当用户需要使用 GDB 调试程序、分析 core dump、远程调试嵌入式系统、编写 GDB 脚本、定位内存问题等场景时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true

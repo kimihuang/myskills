@@ -1,6 +1,6 @@
 ---
 name: verification-gate-expert
-version: 0.1.0
+version: 0.2.0
 verified_on: 2026-12-11
 knowledge_version: generic-engineering-v1
 risk_profile: read-only-reporting
@@ -135,3 +135,7 @@ After domain skills complete, apply this skill to consolidate evidence and issue
 ## Report Template Usage
 
 Load `references/output-contract.md` before producing any verdict and keep field names identical across skills. Load `assets/verification-report.md` and fill every section. Keep empty sections only when explicitly marked as not applicable. Include the machine-readable summary block and the final verdict at the end of the report.
+
+## Verification Gate Handoff
+
+This skill IS the final gate. It does not hand off upward; it consumes domain-skill evidence and issues the unified PASS / FAIL / INSUFFICIENT_EVIDENCE verdict.

@@ -1,6 +1,10 @@
 ---
 name: scm-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: scm-2026-12
+source_scope: Gerrit, Jenkins, Git, Nexus/Artifactory 官方文档
+risk_profile: read-only-guidance
 description: "SCM（软件配置管理）与研发 IT 环境搭建专家，专注于芯片软件开发领域的研发基础设施，精通 Gerrit 代码评审服务器搭建与配置、Jenkins CI/CD 流水线搭建、Git 多仓库管理与权限控制（Repo/Submodule/Subtree）、代码门禁（Code Review + CI 联动）、制品库与镜像管理（Nexus/Artifactory/Harbor）、构建集群与分布式编译（distcc/ccache/ICEcream）、以及研发环境的高可用与备份。所有配置基于官方文档与业界实践，绝不杜撰。当用户需要搭建 Gerrit/Jenkins、设计芯片软件研发流水线、配置代码评审流程、管理多仓库与权限、搭建构建集群或制品库时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -791,3 +795,28 @@ tar czf "$BACKUP_DIR/jenkins_home.tar.gz" \
 7. **高可用设计**：Gerrit/Jenkins 是研发核心，需设计高可用和灾难恢复
 8. **性能规划**：芯片软件构建量大，需提前规划构建集群容量
 9. **工具链一致**：CI 环境工具链版本需与开发环境一致，避免"本地能编 CI 不能编"
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task includes a Gerrit/Jenkins/CI configuration change or permission change. Pass before/after config, job results, and access evidence. Pure SCM guidance does not require the gate.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: CONFIG_GUIDANCE_PROVIDED
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `CONFIG_VERIFIED`：配置建议已与现有仓库/流水线状态核对。
+- `CONFIG_GUIDANCE_PROVIDED`：仅给出配置建议，尚未核对实际环境。
+- `INSUFFICIENT_EVIDENCE`：需要仓库权限、流水线配置或日志但未提供。

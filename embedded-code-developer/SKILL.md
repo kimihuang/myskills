@@ -1,6 +1,10 @@
 ---
 name: embedded-code-developer
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: embedded-c-2026-12
+source_scope: MISRA-C, HAL, RTOS, Linux driver
+risk_profile: read-only-guidance
 description: "嵌入式代码编写专家，擅长从零实现嵌入式驱动代码、HAL 抽象层、RTOS 任务程序、Linux 内核驱动、裸机启动代码、设备树绑定、构建脚本（Makefile/CMake/Kconfig）等。能够根据硬件规格和需求描述，设计并编写高质量、可移植、符合 MISRA-C 规范的嵌入式 C 代码。当用户需要编写驱动、实现外设控制、创建 RTOS 任务、开发 Linux 驱动、编写启动代码或构建系统时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true

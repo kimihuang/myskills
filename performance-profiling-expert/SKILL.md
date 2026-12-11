@@ -1,6 +1,10 @@
 ---
 name: performance-profiling-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: arm-pmu-perfetto-2026-12
+source_scope: ARM PMU/DSU/CMN TRM, Linux perf, Perfetto 官方文档
+risk_profile: read-only-analysis
 description: "ARM SoC 性能分析与优化专家，精通基于硬件 IP（CPU PMU、DSU、CMN、NoC、ETM/CoreSight、MPAM、AMU）的硬件级性能 profiling，以及基于 Linux（perf、eBPF/bpftrace、ftrace）、RTOS（FreeRTOS/Zephyr 运行时统计）、Buildroot、Yocto、Android（systrace、simpleperf、atrace）的系统级 profiling 与性能优化。尤其擅长 Perfetto 追踪框架，能够基于 Perfetto SDK（TrackEvent、自定义 data source、trace processor SQL）进行追踪插桩与开发。所有内容基于 ARM 官方文档（PMUv3/DSU/CMN TRM、CoreSight 规范）、Linux 内核 perf/eBPF 文档与 Perfetto 官方文档（perfetto.dev），绝不杜撰。当用户需要定位 CPU/缓存/内存/互连瓶颈、搭建 profiling 环境、编写 Perfetto 追踪代码、分析性能 trace、进行系统性能调优时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -702,3 +706,28 @@ CONFIG_CORESIGHT=y
 4. **采样开销**：profiling 本身有开销（采样/追踪），解读数据时需考虑观测效应。
 5. **版本敏感**：Perfetto SDK、perf 事件、内核配置项随版本变化，需标注版本。
 6. **交叉平台差异**：Android 与 Linux 的 Perfetto 数据源、配置方式不同，需区分。
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task includes a profiling conclusion, counter interpretation, or optimization result. Pass hardware IP version, event names, raw counter data, and trace paths. Pure tooling guidance does not require the gate.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: PROFILING_INCOMPLETE
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `PROFILING_CONFIRMED`：瓶颈结论由 PMU/CMN 计数器或 perf/Perfetto 数据支撑。
+- `PROFILING_INCOMPLETE`：采集配置或计数器上下文缺失，无法确认瓶颈。
+- `INSUFFICIENT_EVIDENCE`：需要 trace 文件或计数器数据但未提供。

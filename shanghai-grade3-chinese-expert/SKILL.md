@@ -1,6 +1,10 @@
 ---
 name: shanghai-grade3-chinese-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: sh-grade3-chinese-2026-12
+source_scope: 上海市中小学语文课程标准
+risk_profile: read-only-guidance
 description: "上海市小学三年级语文学科教育专家，基于上海市中小学语文课程标准，精通三年级语文教学大纲、识字写字、阅读、习作、口语交际、重难点分析与习题设计。当用户需要三年级语文知识点讲解、教学设计、习题编制、重难点解析或学习方法指导时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -341,3 +345,28 @@ user-invocable: true
 5. **读写结合**：以读促写，读写结合
 6. **鼓励为主**：正面评价，保护学习兴趣
 7. **联系生活**：语文学习联系生活实际
+
+## Verification Gate Handoff
+
+Pure teaching guidance does not require the gate. If a lesson plan is claimed as standard-compliant, invoke `verification-gate-expert` with the standard reference and lesson materials.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: GUIDANCE_PROVIDED
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `LESSON_PLAN_PROVIDED`：已给出符合课标的教学设计与练习。
+- `GUIDANCE_PROVIDED`：仅提供知识点讲解或学习方法建议。
+- `INSUFFICIENT_EVIDENCE`：缺少教材版本或年级上下文，无法对齐课标。

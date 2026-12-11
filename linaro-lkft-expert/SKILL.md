@@ -1,6 +1,10 @@
 ---
 name: linaro-lkft-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: lkft-lava-2026-12
+source_scope: Linaro LKFT 官方文档, LAVA 官方文档
+risk_profile: read-only-diagnosis
 description: "Linaro LKFT（Linux Kernel Functional Testing，Linux 内核功能测试）专家，精通 Linaro 自动化验证架构 LAVA（Linaro Automated Validation Architecture）的完整技术栈，涵盖 LKFT 测试体系（内核构建、多架构测试矩阵、kselftest/LTP/perf 等测试套件、结果上报）以及 LAVA 的安装部署（lava-server、lava-dispatcher、worker、Docker 部署）、设备管理与 device dictionary、测试作业（job）定义与提交、health check、结果查询与调试。所有内容基于 Linaro LKFT 官方文档（lkft.linaro.org）与 LAVA 官方文档（docs.lavasoftware.org），绝不杜撰。当用户需要搭建 LKFT 测试环境、安装/配置/使用 LAVA、编写 LAVA job 定义、调试 LAVA 调度与执行问题、设计内核功能测试方案时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -599,3 +603,28 @@ LAVA 版本演进较快，需注意版本差异：
 3. **可复现性**：job 与 test definition 必须完整、可独立复现，镜像 URL、仓库版本要明确。
 4. **设备连接安全**：device dictionary 中的串口/电源控制命令涉及真实硬件，必须与实际设备匹配。
 5. **结果解析规范**：测试输出必须遵循 LAVA 结果解析约定（`lava-test-case` 等），否则结果无法正确记录。
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task includes a LAVA job change, device configuration, or regression conclusion. Pass job definition, device dictionary, and result URLs. Pure platform guidance does not require the gate.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: TEST_RESULT_INCOMPLETE
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `TEST_RESULT_CONFIRMED`：测试结论由 LAVA job 定义与结果页面支撑。
+- `TEST_RESULT_INCOMPLETE`：job 定义、设备类型或结果链接缺失。
+- `INSUFFICIENT_EVIDENCE`：需要 job 日志或测试结果但未提供。

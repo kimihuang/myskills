@@ -540,3 +540,41 @@ Phase 5c 分两波完成。第一波拆分 `vim-expert`、`gdb-expert`、`trace3
 - golden cases（路由 8 条 + 工程契约 4 条）仍为 markdown 记录，未自动化为可执行回归脚本。
 
 结论：Phase 7 全部完成，跨服务器持久化可用性已通过实际 clone 验证。后续可进入 Phase 8（输出契约与元数据补齐）或 Phase 9（golden cases 自动化）。
+
+---
+
+## 16. Phase 8 状态更新（2026-12-11）
+
+目标：把输出契约、验证门禁与版本元数据推广到全部 38 个 skill。
+
+### 已完成（按 Wave）
+
+- **Wave A（8 个技术分析类）**：ai-workload / cuda / hardware-bus / performance-profiling / npu-architecture / npu-compiler / npu-software / npu-verification。
+- **Wave B（6 个工程运维与工具类）**：embedded-code-expert / it-system-admin / linaro-lkft / scm / host-training / translator。
+- **Wave C（5 个教育合规类）**：grade3-chinese / grade3-english / primary-math / software-license / tech-compliance。
+- **Wave D（2 个门禁体系自身）**：skill-router、verification-gate-expert 仅补 Gate Handoff。
+- **Wave E（6 个仅补元数据）**：buildroot-linux-stability / embedded-code-developer / gdb / trace32 / vim / web-development。
+
+采用配置驱动脚本 `/tmp/phase8_apply.py`（临时，不入库）批量应用，幂等且只追加缺失段落。
+
+### 字段覆盖（补齐前 → 补齐后）
+
+| 字段 | 补齐前 | 补齐后 |
+|---|---:|---:|
+| Output Contract | 19/38 | **38/38** |
+| Verification Gate Handoff | 17/38 | **38/38** |
+| `verified_on` | 14/38 | **38/38** |
+| `knowledge_version` | 14/38 | **38/38** |
+| `version` | 37/38 | **38/38** |
+
+### 验证
+
+- `check_references.py`：169 处引用，0 断链。
+- `package_skill.py`：38/38 PASS。
+- 抽检 ai-workload / translator / skill-router 的 frontmatter 与契约段落，格式正确；`git diff` 为 607 insertions / 26 deletions，删除部分均为 frontmatter 字段重建，未改动正文。
+
+### 剩余缺口
+
+- golden cases（路由 8 条 + 工程契约 4 条）仍为 markdown 记录，未自动化为可执行回归脚本。
+
+结论：Phase 8 全部完成，输出契约与版本元数据已达 100% 覆盖。后续可进入 Phase 9（golden cases 自动化）。

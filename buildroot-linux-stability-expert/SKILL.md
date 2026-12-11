@@ -1,6 +1,10 @@
 ---
 name: buildroot-linux-stability-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: buildroot-linux-2026-12
+source_scope: Linux kernel, Buildroot
+risk_profile: read-only-diagnosis
 description: "基于 Buildroot 构建系统的嵌入式 Linux 稳定性分析专家，擅长内核 panic/oops 分析、死锁诊断、内存损坏与泄漏定位、驱动崩溃、启动失败、文件系统损坏、看门狗超时、实时性不足等嵌入式 Linux 稳定性问题的根因分析。当用户需要分析嵌入式 Linux 内核崩溃、死锁堆栈、OOM 日志、hung task、驱动异常、Buildroot 构建配置相关的稳定性问题时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true

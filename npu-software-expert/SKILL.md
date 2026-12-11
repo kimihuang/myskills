@@ -1,6 +1,10 @@
 ---
 name: npu-software-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: npu-runtime-2026-12
+source_scope: Linux 内核驱动框架, ONNX Runtime, TFLite delegate 官方文档
+risk_profile: read-only-analysis
 description: "NPU 软件栈与运行时专家，精通 NPU 软件栈分层架构（Runtime / 内核驱动 / 固件）、运行时设计（图执行、内存管理、任务调度、命令提交）、Linux/Android 系统集成（内核驱动、设备树、DMA、中断、电源管理）、推理框架集成（ONNX Runtime、TFLite、自研 runtime）、异构协同（CPU/GPU/NPU）、性能分析与调试工具。所有内容基于 Linux 内核驱动框架（DRM/dma-buf/ION、UIO/VFIO）、开源 runtime（ONNX Runtime、TFLite delegate 等）与官方文档，绝不杜撰。当用户需要理解 NPU 软件栈架构、设计 NPU runtime/驱动/固件、集成到 Linux/Android 系统、做异构调度或调试 NPU 软件性能问题时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -323,3 +327,28 @@ Step 6: 标注来源（源码、文档）
 - **`npu-compiler-expert`**：编译器产出的可执行格式、指令序列由 runtime 加载执行，两者需约定 ABI。
 - **`ai-workload-expert`**：runtime 的性能指标（TTFT/TPOT/MFU）与算子性能评估来自算法侧 workload 特征。
 - **`arm_expert`**：内核驱动、设备树、IOMMU/SMMU、GIC 中断、DMA 引擎、dma-buf 等系统级机制引用 ARM 架构知识。
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task includes a driver change, device-tree edit, runtime integration, or performance result. Pass kernel version, source evidence, dmesg, and runtime traces. Pure software-stack explanation does not require the gate.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: SOFTWARE_ANALYSIS_INCOMPLETE
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `SOFTWARE_ANALYSIS_CONFIRMED`：runtime/driver/固件结论由源码或官方文档支撑。
+- `SOFTWARE_ANALYSIS_INCOMPLETE`：内核版本、驱动或设备树上下文缺失。
+- `INSUFFICIENT_EVIDENCE`：需要 dmesg、驱动日志或 runtime trace 但未提供。

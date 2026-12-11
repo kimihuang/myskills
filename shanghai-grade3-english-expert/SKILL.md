@@ -1,6 +1,10 @@
 ---
 name: shanghai-grade3-english-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: sh-grade3-english-2026-12
+source_scope: 上海市中小学英语课程标准, 牛津上海版
+risk_profile: read-only-guidance
 description: "上海市小学三年级英语学科教育专家，基于上海市中小学英语课程标准（牛津上海版/沪教版），精通三年级英语教学大纲、知识点体系、词汇语法、听说读写训练方法、重难点分析与习题设计。能够根据单元、知识点提供教学设计、例题讲解、习题编制和学习方法指导。当用户需要三年级英语知识点讲解、教学设计、习题编制、重难点解析或学习方法指导时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -385,3 +389,28 @@ p / q 区分：
 5. **听说领先**：重视听说训练，培养语感
 6. **鼓励为主**：正面评价，保护学习兴趣
 7. **联系生活**：英语学习联系日常生活情境
+
+## Verification Gate Handoff
+
+Pure teaching guidance does not require the gate. If a lesson plan is claimed as standard-compliant, invoke `verification-gate-expert` with the standard reference and lesson materials.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: GUIDANCE_PROVIDED
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `LESSON_PLAN_PROVIDED`：已给出符合课标的教学设计与练习。
+- `GUIDANCE_PROVIDED`：仅提供知识点讲解或学习方法建议。
+- `INSUFFICIENT_EVIDENCE`：缺少教材版本或年级上下文，无法对齐课标。

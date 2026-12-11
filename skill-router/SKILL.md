@@ -1,6 +1,6 @@
 ---
 name: skill-router
-version: 0.1.0
+version: 0.2.0
 verified_on: 2026-12-11
 knowledge_version: user-skill-catalog-2026-12
 risk_profile: read-only-routing
@@ -91,3 +91,7 @@ This skill does not replace domain skills. It only chooses and sequences them.
 ## Golden Cases
 
 Use `references/router-golden-cases.md` as the regression baseline. When the skill catalog changes, add or update golden cases before changing routing rules.
+
+## Verification Gate Handoff
+
+Pure routing does not require the gate. After routing, the selected domain skill's `Verification Gate Handoff` applies to execution and completion claims.

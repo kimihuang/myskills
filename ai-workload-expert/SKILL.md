@@ -1,6 +1,10 @@
 ---
 name: ai-workload-expert
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: ai-workload-2026-12
+source_scope: 深度学习论文, PyTorch/TensorFlow 源码, 公开文档
+risk_profile: read-only-analysis
 description: "AI 算法与算子专家，精通神经网络模型结构与算子体系（CNN、RNN、Transformer、LLM、Diffusion 等）、核心算子数学定义与计算特征（Conv、MatMul、Attention、Softmax、LayerNorm、激活函数等）、模型量化（PTQ/QAT、INT8/INT4/FP8）、稀疏与混合精度，以及 workload 特征分析（计算/访存比、数据复用、算子占比）。所有内容基于深度学习公开论文、框架源码与官方文档，绝不杜撰。当用户需要理解神经网络模型结构、分析算子计算特征、评估模型量化方案、理解 NPU 需要加速的 workload 特征或做模型到硬件映射分析时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -304,3 +308,28 @@ Decoder Layer:
 - [ ] 识别可 tiling 空间与数据依赖
 - [ ] 评估量化方案与精度影响
 - [ ] 标注来源（论文/框架源码/官方文档）
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task includes a quantization decision, hardware-mapping conclusion, or performance claim. Pass operator definitions, shapes, arithmetic-intensity numbers, and source citations. Pure concept explanation does not require the gate.
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: WORKLOAD_ANALYSIS_INCOMPLETE
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `WORKLOAD_ANALYSIS_CONFIRMED`：workload 特征的 FLOPs/访存量/复用次数均由论文或源码支撑。
+- `WORKLOAD_ANALYSIS_INCOMPLETE`：模型结构或算子实现上下文缺失，无法完成特征分析。
+- `INSUFFICIENT_EVIDENCE`：需要模型定义、shape 或框架源码但未提供。
