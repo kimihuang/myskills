@@ -1,7 +1,10 @@
 ---
 name: quantum-yocto-project-expert
 version: 1.0.0
-description: "Quantum Yocto 工程约定速查专家。面向 /home/lion/workdir/sourcecode/quantum_yocto 工程，记录配置分层、相对路径解析、machine/provider/recipe 对应关系、shell 提示变量与 BitBake 变量的区别、共享目录与软链接约定。当在该工程中执行 lunch、修改 board profile、调整 machine conf、迁移源码路径或排查配置不生效时使用。"
+verified_on: 2026-12-11
+knowledge_version: quantum_yocto-2026-12
+source_scope: "quantum_yocto 工程（路径随环境而定）"
+description: "Quantum Yocto 工程约定速查专家。面向 quantum_yocto 工程（工程根目录由当前环境决定），记录配置分层、相对路径解析、machine/provider/recipe 对应关系、shell 提示变量与 BitBake 变量的区别、共享目录与软链接约定。当在该工程中执行 lunch、修改 board profile、调整 machine conf、迁移源码路径或排查配置不生效时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash
 user-invocable: true
 ---
@@ -16,7 +19,8 @@ user-invocable: true
 
 ## 适用范围
 
-- 工程根目录：`/home/lion/workdir/sourcecode/quantum_yocto`
+- 工程根目录：由当前环境决定，处理任务前先确认实际路径；本 skill 中所有工程路径均相对工程根目录表述
+- 环境绑定：本 skill 记录的是约定而非固定路径；不同服务器若工程位置不同，以实际路径为准，不要照搬示例中的绝对路径
 - 适用任务：执行 `lunch`、新增或修改 board profile、调整 machine conf、迁移源码路径、排查配置未生效、目录改名后的全局检查
 - 不适用：Yocto 通用概念讲解（使用 `yocto-expert`）、U-Boot 启动链分析（使用 `bootloader-expert`）、内核源码分析（使用 `linux-kernel-expert`）
 
@@ -140,3 +144,30 @@ grep -rn '<旧名称>\|<旧路径>' --include='*.sh' --include='*.conf' --includ
 - 涉及路径时，明确区分"profile 相对路径"与"生成配置绝对路径"
 - 不把当前工程的结论泛化为所有 Yocto 工程；说明适用范围
 - 引用文件时给出工程内相对路径，便于定位
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: CONVENTION_CONFIRMED
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `CONVENTION_CONFIRMED`: current files follow the engineering convention.
+- `CONVENTION_VIOLATION`: a concrete convention violation is supported by file evidence.
+- `PROJECT_STATE_UNVERIFIED`: required files or generated configuration were not checked.
+
+Always separate shell-hint variables from BitBake variables in `findings`. Cite project-relative paths in `evidence`.
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task changes board profiles, generated configuration, machine/distro policy, local.conf, or launch scripts. Pass the before/after file paths, generated `board.conf`, relevant `bitbake -e` output, and any dry-run or boot evidence. Pure convention lookup does not require the gate.

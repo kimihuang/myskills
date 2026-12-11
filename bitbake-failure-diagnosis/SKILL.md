@@ -1,6 +1,9 @@
 ---
 name: bitbake-failure-diagnosis
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: yocto-6.1-diagnosis
+risk_profile: read-only-diagnosis
 description: "BitBake 构建失败诊断流程专家。面向 Yocto/OpenEmbedded 工程，提供 do_fetch、do_configure、do_compile、do_deploy 等任务失败时的系统化排查顺序、日志定位与过滤方法、变量展开检查、强制重跑与 sstate 语义。当 bitbake 构建报错、任务失败、fetcher 异常、源码缺失、编译错误或配置不生效时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash
 user-invocable: true
@@ -31,6 +34,16 @@ user-invocable: true
    ↓
 7. 全量重建确认
 ```
+
+## 长任务日志协议
+
+Treat every full BitBake build as a long-running task.
+
+- Save complete stdout and stderr to a stable log path before analysis.
+- Record the exact command and exit code.
+- Extract `ERROR:`, `Tasks Summary`, and failed task log paths from the saved log.
+- Do not rely only on the terminal tail; compiler output can hide the real error.
+- When a build must run in the background, preserve the PID, log path, and cleanup command in the final evidence.
 
 ## 步骤 1：确认失败任务
 
@@ -184,3 +197,31 @@ bitbake <image-target>
 6. 未解决的问题或残留 warning，逐条说明
 
 禁止把"推测"写成"结论"；未经日志验证的原因必须标注为待确认。
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: DIAGNOSIS_UNCONFIRMED
+unverified: []
+```
+
+Use `DIAGNOSIS_CONFIRMED` only when a concrete log line, task log path, or variable expansion supports the root cause. Use `DIAGNOSIS_UNCONFIRMED` when only a hypothesis exists.
+
+Map to the final gate:
+
+- `DIAGNOSIS_CONFIRMED` plus successful remediation evidence → `PASS`
+- `DIAGNOSIS_CONFIRMED` without remediation evidence → `INSUFFICIENT_EVIDENCE`
+- `DIAGNOSIS_UNCONFIRMED` → `INSUFFICIENT_EVIDENCE`
+- unresolved blocking failure → `FAIL`
+
+## Verification Gate Handoff
+
+After diagnosis and any approved remediation, invoke `verification-gate-expert` for the final completion judgment. Pass the saved build log path, failed task log path, variable expansion output, remediation result, and remaining warnings. Do not claim task completion from diagnosis alone.

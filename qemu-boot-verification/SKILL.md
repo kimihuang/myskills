@@ -1,6 +1,9 @@
 ---
 name: qemu-boot-verification
-version: 1.0.0
+version: 1.1.0
+verified_on: 2026-12-11
+knowledge_version: qemu-aarch64-direct-kernel
+risk_profile: runs-qemu; writes-temp-logs; kills-process-groups
 description: "QEMU 启动验证工作流专家。提供从 dry-run 命令检查、后台启动、日志采集、登录提示检查、内核错误模式扫描到进程组清理的标准化流程，并区分 -kernel 直接加载与 U-Boot BIOS 引导链。当需要在 Yocto 工程中验证镜像可启动、检查内核 panic/Oops、采集启动日志或排查 QEMU 启动失败时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash
 user-invocable: true
@@ -29,6 +32,17 @@ user-invocable: true
 | U-Boot 引导 | `runqemu BIOS=<u-boot.bin> ...` | U-Boot 作为固件，通过 fw_cfg 加载内核后 `booti` | U-Boot 阶段、bootflow、固件到内核的交接 |
 
 报告时必须写明使用了哪种方式。仅验证 `qemu_boot` 不能声称"U-Boot 引导链已验证"；U-Boot 侧应通过独立编译与部署成功来验证。
+
+## QEMU 长任务协议
+
+Treat every QEMU boot as a long-running task.
+
+- Start QEMU as a detached process group and record the group PID in a qpid file.
+- Write complete serial output to a stable log path.
+- Keep the dry-run command output as the intended-kernel/rootfs/DTB evidence.
+- Poll the log for login, mount, and error patterns; do not infer boot state from process liveness alone.
+- Cleanup must target the recorded process group with `kill -TERM -"$QPID"`, then `kill -KILL -"$QPID"` only if needed.
+- Record final PID state and whether temporary qpid files were removed.
 
 ## 标准流程
 
@@ -155,3 +169,35 @@ echo "error_count=$(grep -cE 'Kernel panic|Oops|WARNING: CPU' /tmp/qemu-verify.l
 5. 进程清理结果（QEMU stopped）
 6. 日志保留路径
 7. 未验证的部分（如 U-Boot 引导链未通过 `qemu_boot` 验证，需明确说明）
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: FAIL
+unverified: []
+boot_mode: direct-kernel
+login_count: 0
+mount_count: 0
+error_count: 0
+cleanup: not-performed
+log_path: ""
+```
+
+Rules:
+
+- Set `verdict: PASS` only when login, mount, and zero blocking kernel errors are all evidenced.
+- Set `verdict: FAIL` for `Kernel panic`, `Oops`, `WARNING: CPU`, missing rootfs mount, or incomplete cleanup.
+- Set `verdict: INSUFFICIENT_EVIDENCE` when logs or dry-run evidence are missing.
+- Keep `boot_mode` as `direct-kernel` or `uboot-bios` to avoid confusing the two boot chains.
+
+## Verification Gate Handoff
+
+After boot verification and process cleanup, invoke `verification-gate-expert` for the final completion judgment. Pass the dry-run output, boot log path, decisive log excerpts, error counts, PID state, and any unresolved warnings. Do not claim boot success from process start alone.

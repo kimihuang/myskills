@@ -1,6 +1,9 @@
 ---
 name: yocto-expert
 version: 1.0.0
+verified_on: 2026-12-11
+knowledge_version: yocto-6.1
+source_scope: "OE-Core, meta-poky, BitBake"
 description: "Yocto/OpenEmbedded 系统构建专家，面向系统平台开发工程师，精通 BitBake 构建引擎、Yocto 分层架构、配方（recipe）编写、定制 Linux 发行版、rootfs 定制、软件包管理、镜像生成、SDK 构建与交叉编译工具链。当用户需要理解 Yocto 构建系统、编写 recipe、定制镜像、集成软件包、解决构建依赖或构建问题排查时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
@@ -532,3 +535,30 @@ bitbake my-image
 5. **层优先级**：注意 BBFILE_PRIORITY，避免层间冲突
 6. **增量构建**：理解 sstate cache 机制，合理使用增量构建
 7. **不杜撰**：recipe 的 SRC_URI、checksum、配置参数必须准确，不确定时查询官方文档
+
+## Output Contract
+
+Align all final outputs with `verification-gate-expert/references/output-contract.md`.
+
+```yaml
+summary: ""
+findings: []
+evidence: []
+confidence: high
+blockers: []
+next_actions: []
+verdict: GUIDANCE_PROVIDED
+unverified: []
+```
+
+Use these domain verdicts:
+
+- `GUIDANCE_PROVIDED`: explanation or recipe guidance only.
+- `BUILD_ISSUE_DETECTED`: a concrete Yocto/BitBake issue is supported by logs or variable expansion.
+- `INSUFFICIENT_EVIDENCE`: logs, recipe contents, or variable expansion are missing.
+
+Do not mark a build problem fixed without build evidence. When the issue is a concrete BitBake failure, prefer `bitbake-failure-diagnosis` for the detailed diagnosis.
+
+## Verification Gate Handoff
+
+Invoke `verification-gate-expert` before claiming completion when the task involves recipe changes, image changes, layer changes, a build, or any generated artifact. Pass the affected file paths, variable expansion output, build log path, and remaining warnings. Pure explanation tasks do not require the gate.
