@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: web-2026-12
 source_scope: HTML5, CSS3, ES6+, JSON/YAML
 risk_profile: read-only-guidance
-description: "网页开发专家，精通 HTML5/CSS3/JavaScript(ES6+)/JSON/YAML 等前端核心技术，能够根据用户的需求描述分析功能点、设计技术方案、实现完整的网页。当用户需要创建网页、设计前端界面、实现交互功能、处理 JSON/YAML 配置数据、分析前端需求时使用。"
+description: "网页开发专家，精通 HTML5/CSS3/JavaScript(ES6+)/JSON/YAML，能够按需求实现完整网页。当需要创建网页、设计前端界面、实现交互功能、处理 JSON/YAML 配置或分析前端需求时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

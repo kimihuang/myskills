@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: vim-2026-12
 source_scope: Vim/Neovim 官方文档与插件生态
 risk_profile: read-only-guidance
-description: "Vim 及 Vim 插件专家，擅长高效配置 Vim/Neovim、插件选型与集成、快捷键映射设计、VimScript/Lua 配置编写、LSP 与补全体系搭建、文件浏览与项目管理、Git 集成、代码格式化与 lint、调试与测试集成等。当用户需要配置 Vim/Neovim、选择和配置插件、优化编辑工作流、编写 VimScript/Lua 配置、解决 Vim 使用问题时使用。"
+description: "Vim/Neovim 与插件专家，擅长配置、插件集成、VimScript/Lua、LSP 与工作流优化。当需要配置 Vim/Neovim、选择插件、编写 VimScript/Lua 配置、优化编辑工作流或解决 Vim 使用问题时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

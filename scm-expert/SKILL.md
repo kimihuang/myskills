@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: scm-2026-12
 source_scope: Gerrit, Jenkins, Git, Nexus/Artifactory 官方文档
 risk_profile: read-only-guidance
-description: "SCM（软件配置管理）与研发 IT 环境搭建专家，专注于芯片软件开发领域的研发基础设施，精通 Gerrit 代码评审服务器搭建与配置、Jenkins CI/CD 流水线搭建、Git 多仓库管理与权限控制（Repo/Submodule/Subtree）、代码门禁（Code Review + CI 联动）、制品库与镜像管理（Nexus/Artifactory/Harbor）、构建集群与分布式编译（distcc/ccache/ICEcream）、以及研发环境的高可用与备份。所有配置基于官方文档与业界实践，绝不杜撰。当用户需要搭建 Gerrit/Jenkins、设计芯片软件研发流水线、配置代码评审流程、管理多仓库与权限、搭建构建集群或制品库时使用。"
+description: "SCM 与研发 IT 环境搭建专家，专注芯片软件研发基础设施。当需要搭建 Gerrit/Jenkins、设计研发流水线、配置代码评审流程、管理多仓库与权限、搭建构建集群或制品库时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

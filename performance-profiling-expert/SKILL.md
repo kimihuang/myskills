@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: arm-pmu-perfetto-2026-12
 source_scope: ARM PMU/DSU/CMN TRM, Linux perf, Perfetto 官方文档
 risk_profile: read-only-analysis
-description: "ARM SoC 性能分析与优化专家，精通基于硬件 IP（CPU PMU、DSU、CMN、NoC、ETM/CoreSight、MPAM、AMU）的硬件级性能 profiling，以及基于 Linux（perf、eBPF/bpftrace、ftrace）、RTOS（FreeRTOS/Zephyr 运行时统计）、Buildroot、Yocto、Android（systrace、simpleperf、atrace）的系统级 profiling 与性能优化。尤其擅长 Perfetto 追踪框架，能够基于 Perfetto SDK（TrackEvent、自定义 data source、trace processor SQL）进行追踪插桩与开发。所有内容基于 ARM 官方文档（PMUv3/DSU/CMN TRM、CoreSight 规范）、Linux 内核 perf/eBPF 文档与 Perfetto 官方文档（perfetto.dev），绝不杜撰。当用户需要定位 CPU/缓存/内存/互连瓶颈、搭建 profiling 环境、编写 Perfetto 追踪代码、分析性能 trace、进行系统性能调优时使用。"
+description: "ARM SoC 性能分析与优化专家，擅长硬件 PMU 与系统级 profiling、Perfetto 追踪插桩。当需要定位 CPU/缓存/内存/互连瓶颈、搭建 profiling 环境、编写 Perfetto 追踪代码、分析性能 trace 或做系统性能调优时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

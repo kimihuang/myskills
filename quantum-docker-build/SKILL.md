@@ -1,6 +1,6 @@
 ---
 name: quantum-docker-build
-description: Project-specific knowledge for the quantum_yocto Docker build entry. This skill should be used when a task involves the Docker bitbake wrapper in build/docker_build.sh, Dockerfile hash-label auto rebuild, quantum_docker_status output, QUANTUM_BUILD_BACKEND selection, container mounts/cache, or judging whether a past build ran in Docker. It covers only this project's build entry behavior and hands off general Yocto/BitBake concepts to yocto-expert, QEMU boot to qemu-boot-verification, BitBake task failures to bitbake-failure-diagnosis, and final evidence verdicts to verification-gate-expert.
+description: Project-specific knowledge for the quantum_yocto Docker build entry. This skill should be used for the Docker bitbake wrapper (build/docker_build.sh), Dockerfile hash-label auto rebuild, quantum_docker_status output, QUANTUM_BUILD_BACKEND selection, container mounts/cache, or judging whether a build used Docker.
 ---
 
 # Quantum Docker Build

@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: npu-runtime-2026-12
 source_scope: Linux 内核驱动框架, ONNX Runtime, TFLite delegate 官方文档
 risk_profile: read-only-analysis
-description: "NPU 软件栈与运行时专家，精通 NPU 软件栈分层架构（Runtime / 内核驱动 / 固件）、运行时设计（图执行、内存管理、任务调度、命令提交）、Linux/Android 系统集成（内核驱动、设备树、DMA、中断、电源管理）、推理框架集成（ONNX Runtime、TFLite、自研 runtime）、异构协同（CPU/GPU/NPU）、性能分析与调试工具。所有内容基于 Linux 内核驱动框架（DRM/dma-buf/ION、UIO/VFIO）、开源 runtime（ONNX Runtime、TFLite delegate 等）与官方文档，绝不杜撰。当用户需要理解 NPU 软件栈架构、设计 NPU runtime/驱动/固件、集成到 Linux/Android 系统、做异构调度或调试 NPU 软件性能问题时使用。"
+description: "NPU 软件栈与运行时专家。当需要理解 NPU 软件栈架构、设计 runtime/驱动/固件、集成到 Linux/Android 系统、做 CPU/GPU/NPU 异构调度或调试 NPU 软件性能时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: it-ops-2026-12
 source_scope: Linux/Windows 服务器, 网络, 存储, 容器官方文档
 risk_profile: read-only-diagnosis
-description: "IT 系统运维专家，精通服务器系统维护、健康监控、故障排查与性能优化，擅长 Linux/Windows 服务器管理、网络配置、存储管理、容器编排、自动化运维、安全加固与灾备恢复。能够确保系统健康稳定运行，快速定位并解决系统级问题。"
+description: "IT 系统运维专家，精通服务器维护、健康监控、故障排查与性能优化。当需要排查系统级问题、做服务器/网络/存储/容器运维、安全加固、自动化运维或灾备恢复时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

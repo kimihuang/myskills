@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: npu-compiler-2026-12
 source_scope: TVM, MLIR, XLA 源码与公开论文
 risk_profile: read-only-analysis
-description: "NPU 编译器与工具链专家，精通 NPU 编译栈全流程（模型导入 → 图优化 → 算子融合 → Tiling → 调度 → 指令生成 → 内存分配）、编译器中间表示（MLIR/TVM/Halide/自研 IR）、算子映射与自动调优、量化感知编译、数据搬运规划（DMA/双缓冲）等。所有内容基于公开编译器框架源码（TVM、MLIR、XLA、Glow 等）与论文，绝不杜撰。当用户需要理解 NPU 编译器架构、设计自研编译器栈、分析算子融合/tiling/调度策略、理解模型如何映射到 NPU 指令或调试编译生成的性能问题时使用。"
+description: "NPU 编译器与工具链专家。当需要理解 NPU 编译器架构、设计自研编译器栈、分析算子融合/Tiling/调度策略、理解模型如何映射到 NPU 指令或调试编译生成的性能问题时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

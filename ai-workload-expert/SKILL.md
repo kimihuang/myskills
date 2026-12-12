@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: ai-workload-2026-12
 source_scope: 深度学习论文, PyTorch/TensorFlow 源码, 公开文档
 risk_profile: read-only-analysis
-description: "AI 算法与算子专家，精通神经网络模型结构与算子体系（CNN、RNN、Transformer、LLM、Diffusion 等）、核心算子数学定义与计算特征（Conv、MatMul、Attention、Softmax、LayerNorm、激活函数等）、模型量化（PTQ/QAT、INT8/INT4/FP8）、稀疏与混合精度，以及 workload 特征分析（计算/访存比、数据复用、算子占比）。所有内容基于深度学习公开论文、框架源码与官方文档，绝不杜撰。当用户需要理解神经网络模型结构、分析算子计算特征、评估模型量化方案、理解 NPU 需要加速的 workload 特征或做模型到硬件映射分析时使用。"
+description: "AI 算法与算子专家。当需要理解神经网络模型结构、分析算子计算特征、评估模型量化方案、理解 NPU workload 特征或做模型到硬件映射分析时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

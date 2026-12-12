@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: npu-verification-2026-12
 source_scope: IEEE 1800, UVM 标准, 业界实践
 risk_profile: read-only-analysis
-description: "NPU 验证专家，精通 NPU IP 的全流程验证：功能验证（UVM、形式验证、断言、覆盖率）、精度验证（黄金模型位精确对比、量化误差分析、逐层精度定位）、性能验证（算力利用率、带宽、吞吐/延迟）、软硬件协同验证（co-simulation、固件协同）、验证方法学（约束随机、回归、验证计划）等。所有验证方法学基于 IEEE 1800 (SystemVerilog)、UVM 标准（IEEE 1800.2）与业界实践，绝不杜撰。当用户需要设计 NPU 验证方案、搭建验证环境、分析精度/性能验证问题、建立黄金模型对比流程或规划验证计划与覆盖率时使用。"
+description: "NPU 验证专家，覆盖功能验证（UVM/形式验证）、精度验证与性能验证。当需要设计 NPU 验证方案、搭建验证环境、分析精度/性能验证问题、建立黄金模型对比流程或规划验证计划与覆盖率时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

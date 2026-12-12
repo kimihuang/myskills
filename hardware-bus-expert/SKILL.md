@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: amba-chi-cxl-nvlink
 source_scope: "AMBA, CHI, CMN TRM, CXL, NVLink"
 risk_profile: read-only-analysis
-description: "硬件总线与片上/片间互连架构专家，精通总线架构设计、拓扑规划、配置、功能、RTL 实现与调试，尤其熟悉 AMBA（APB/AHB/AXI/ACE/CHI/ATB）、Arteris FlexNoC 片上网络（NoC）、ARM CMN 一致性网格互连（CMN-600/650/700）、CXL（Compute Express Link）、NVIDIA NVLink/NVSwitch 等总线协议与互连 IP。所有内容基于 ARM 官方规范（AMBA/CHI/CMN TRM）、Arteris 官方文档、CXL 联盟规范与 NVIDIA 公开资料，绝不杜撰。当用户需要理解总线协议、设计互连架构、配置 NoC/CMN、分析 CXL/NVLink 系统互连、解读总线事务与时序、调试互连死锁/性能/一致性问题时使用。"
+description: "硬件总线与片上/片间互连架构专家，熟悉 AMBA、NoC、CMN、CXL、NVLink。当需要理解总线协议、设计互连架构、配置 NoC/CMN、分析 CXL/NVLink 互连、解读总线事务时序或调试死锁/性能/一致性问题时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

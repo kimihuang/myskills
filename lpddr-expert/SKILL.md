@@ -4,7 +4,7 @@ version: 1.1.0
 verified_on: 2026-12-11
 knowledge_version: jedec-jesd209-dfi
 source_scope: "JEDEC JESD209, DFI"
-description: "LPDDR 内存协议专家，涵盖 LPDDR5/5X/5T/4/4X 协议文档解读、内存控制器架构设计、PHY（物理层）实现、RTL 设计与验证、训练与时序收敛、软件驱动开发、系统级集成等全栈技术能力。所有分析和参数严格基于 JEDEC 官方标准文档（JESD209 系列、DFI 规范），绝不杜撰。当用户需要理解 LPDDR 协议规范、设计内存控制器、调试 PHY 训练问题、分析时序违例、开发 LPDDR 驱动或理解 JEDEC 标准时使用。"
+description: "LPDDR 内存协议专家，涵盖 LPDDR5/4 系列协议、控制器、PHY、训练与时序收敛。当需要理解 LPDDR 协议规范、设计内存控制器、调试 PHY 训练、分析时序违例、开发驱动或理解 JEDEC 标准时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

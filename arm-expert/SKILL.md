@@ -4,7 +4,7 @@ version: 2.1.0
 verified_on: 2026-12-11
 knowledge_version: armv9-a-ddi0487
 source_scope: "ARM ARM DDI 0487, Cortex TRM"
-description: "ARM 架构资深技术专家，涵盖 ARMv8-A/ARMv9-A 架构设计、硬件实现、软件验证、软件开发的全栈技术能力。具备从 ARM 官方技术文档（ARM ARM DDI 0487、Cortex TRM DDI 0406 等）和 ARM 官方 XML 寄存器文件中精确提取寄存器定义的能力，包括寄存器位域、访问编码（Op0/Op1/CRn/CRm/Op2）、字段枚举值和复位值，并将寄存器信息输出为结构化 JSON 文件，描述完整详细且准确，严格基于 ARM 官方资料，绝不杜撰。"
+description: "ARM 架构资深专家，覆盖 ARMv8-A/ARMv9-A 与从 ARM 官方文档精确提取寄存器定义（位域、访问编码、枚举值、复位值）。当需要 ARM 架构分析、寄存器定义提取或输出结构化 JSON 时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

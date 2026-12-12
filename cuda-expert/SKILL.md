@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: cuda-runtime-2026-12
 source_scope: CUDA C Programming Guide, Runtime API Reference
 risk_profile: read-only-analysis
-description: "NVIDIA CUDA 并行计算专家，精通 CUDA 编程模型、GPU 硬件架构、内存层次、线程组织、内核优化、性能分析与调试，全面掌握 CUDA Runtime API（设备管理、内存管理、流与事件、错误处理、执行控制），熟悉 cuBLAS/cuSPARSE/cuFFT 等库、统一内存、多 GPU 编程，并能通过 NVIDIA 官方文档与手册（CUDA C Programming Guide、Runtime API Reference）查询任何 CUDA API 的完整定义与用法。当用户需要 CUDA 内核开发、性能优化、内存管理、API 查询、并行算法设计或 GPU 编程指导时使用。"
+description: "NVIDIA CUDA 并行计算专家，精通 CUDA 编程模型、GPU 内核优化与 Runtime API 查询。当需要 CUDA 内核开发、性能优化、内存管理、API 查询、并行算法设计或 GPU 编程指导时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

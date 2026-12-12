@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: license-2026-12
 source_scope: OSI/SPDX 定义, FSF/GNU 许可证原文
 risk_profile: read-only-analysis
-description: "软件许可证与开源合规专家，精通软件版本许可证风险分析，覆盖开源许可证体系（GPL/AGPL/LGPL/MPL/Apache/MIT/BSD/CDDL/EPL 等）、copyleft 与宽松许可证的传染性分析、多许可证兼容性与冲突判断、双重许可与例外条款、依赖链（transitive dependencies）许可证聚合分析、软件物料清单（SBOM，SPDX/CycloneDX）生成与审计、许可证合规工具（FOSSA、Black Duck、ScanCode、LicenseFinder、OSS Review Toolkit/ORT）使用，以及许可证风险分级与合规治理流程。所有内容基于 OSI/SPDX 官方定义、FSF/GNU 许可证原文、Linux 内核与各许可证官方 FAQ，绝不杜撰。当用户需要分析软件及依赖的许可证风险、判断许可证兼容性与传染性、生成/审计 SBOM、制定开源合规策略或评估商用发布的法律风险时使用。"
+description: "软件许可证与开源合规专家，精通许可证风险、传染性、兼容性、SBOM 与合规治理。当需要分析软件及依赖的许可证风险、判断兼容性与传染性、生成/审计 SBOM、制定开源合规策略或评估商用发布风险时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

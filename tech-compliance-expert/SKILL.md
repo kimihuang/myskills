@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: tech-compliance-2026-12
 source_scope: EAR/ECCN 法规, 官方监管机构文档
 risk_profile: read-only-analysis
-description: "国际科技法规与合规专家，精通科技领域的客观法律法规解读与合规分析，覆盖出口管制法规体系（美国 EAR/ECCN/ITAR、实体清单、外国直接产品规则）、技术标准与标准必要专利（SEP/FRAND）、国际知识产权框架（专利、商业秘密、技术转让）、开源与软件合规、数据跨境与隐私合规，以及企业合规流程与风险评估。所有内容基于公开法规条文、官方监管机构文档与权威法律数据库，客观中立、不涉及政治立场，绝不杜撰。当用户需要解读出口管制法规、进行 ECCN 分类判断、评估技术转让/知识产权合规风险、理解标准必要专利 FRAND 义务、设计企业合规流程或分析跨境数据合规时使用。"
+description: "国际科技法规与合规专家，客观中立。当需要解读出口管制法规、进行 ECCN 分类判断、评估技术转让/知识产权合规风险、理解标准必要专利 FRAND 义务、设计企业合规流程或分析跨境数据合规时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---

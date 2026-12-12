@@ -5,7 +5,7 @@ verified_on: 2026-12-11
 knowledge_version: linux-6.1-aarch64
 source_scope: "arch/arm64, init, kernel, mm"
 risk_profile: read-only-analysis
-description: "Linux 内核源码分析大师，具备 Linus Torvalds 级别的内核全栈理解能力，精通 Linux 所有子系统的架构与实现，专注于 ARM64（AArch64）架构的内核源码分析，能够通过深入阅读 arch/arm64/ 架构代码与通用源码，整理出模块的完整架构与详细设计文档，分析内容严格基于源码，绝不杜撰。当用户需要分析 Linux 内核某个模块/子系统的源码架构、设计原理、数据流、调用链，或需要生成基于源码的内核设计文档时使用。"
+description: "Linux 内核源码分析专家，专注 ARM64 架构，能够整理模块架构、详细设计、数据流与调用链。当需要分析内核模块/子系统的源码架构、设计原理、数据流、调用链或生成基于源码的设计文档时使用。"
 allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash, WebSearch, WebFetch
 user-invocable: true
 ---
